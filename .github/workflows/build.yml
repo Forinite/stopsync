@@ -31,9 +31,19 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Publish single-file exe
-        run: dotnet publish pc/StopwatchSync.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o out
+      # Small exe (a few MB). Needs the free .NET 8 Desktop Runtime installed on the PC.
+      - name: Publish light exe
+        run: dotnet publish pc/StopwatchSync.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o out-light
+      # Standalone exe (bigger, compressed). Runs on any Windows 10/11 with nothing installed.
+      - name: Publish standalone exe
+        run: dotnet publish pc/StopwatchSync.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out-standalone
+      - name: Collect exes
+        shell: bash
+        run: |
+          mkdir exes
+          cp out-light/StopwatchSync.exe exes/StopwatchSync-light.exe
+          cp out-standalone/StopwatchSync.exe exes/StopwatchSync-standalone.exe
       - uses: actions/upload-artifact@v4
         with:
-          name: StopwatchSync-Windows
-          path: out/StopwatchSync.exe
+          name: StopwatchSync-Windows-exe
+          path: exes/*.exe

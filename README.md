@@ -19,5 +19,3 @@ Push to `main` (or run the workflow manually) and download the artifacts:
 Controller sends `PING id t0` (its stopwatch). Device replies with its own stopwatch `tf` the instant it receives it.
 Controller notes arrival time `t3`. rtt = t3 - t0, offset = tf - (t0 + rtt/2). The sample with the lowest rtt of 10 is used,
 and the device is told `ADJUST -offset`. Then it re-measures to verify.
-"# stopsync" 
-"# stopsync" 
